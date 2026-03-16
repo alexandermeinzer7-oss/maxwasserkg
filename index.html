@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autotechnik Max Wasser KG | Wahlscheid | KFZ-Werkstatt</title>
+    <link rel="icon" type="image/png" href="Max Wasser KG.png">
+    <style>
+        /* CSS-RESET & GRUNDLAGEN */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; 
+            line-height: 1.6;
+            color: #1d222e; 
+            background-color: #f4f4f4; 
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* FARBSCHEMA */
+        :root {
+            --primary-dark-blue: #1d222e; 
+            --accent-cyan-blue: #0e9cdb; 
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+            --google-yellow: #fbbc04; 
+        }
+
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary-dark-blue);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: #4a5160; 
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark-blue);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: #4a5160;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan-blue);
+        }
+
+        .header-cta-button {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--accent-cyan-blue);
+            color: var(--white) !important;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        /* HERO BEREICH (Optimiert für größeres Bild) */
+        #hero {
+            padding: 180px 0 120px 0; 
+            background-color: var(--white);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr; /* Bild deutlich größer als Text */
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text-area h1 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .hero-cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: var(--accent-cyan-blue);
+            color: var(--white) !important;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero-image-area img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            object-fit: cover;
+            aspect-ratio: 16/9; 
+            object-position: top;
+        }
+
+        /* ABSCHNITTE */
+        section {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        section h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        /* LEISTUNGEN */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-cyan-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ÜBER UNS */
+        #ueber-uns {
+            background-color: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* GOOGLE REVIEWS */
+        .review-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .stars {
+            color: var(--google-yellow);
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        /* KONTAKT & FUNKTIONALE LINKS */
+        #kontakt {
+            background-color: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .info-card {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .contact-links li {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-links a:hover {
+            color: var(--accent-cyan-blue);
+            text-decoration: underline;
+        }
+
+        .opening-times td {
+            padding: 10px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .closed-text {
+            color: #1d222e; /* Schwarz wie gewünscht */
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--primary-dark-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* RESPONSIVITY */
+        @media (max-width: 992px) {
+            .hero-content, .about-content, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text-area { text-align: center; }
+            .hero-text-area h1 { font-size: 2.5rem; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Autotechnik Max Wasser KG</div>
+                <ul class="nav-links">
+                    <li><a href="#leistungen">Leistungen</a></li>
+                    <li><a href="#ueber-uns">Über Uns</a></li>
+                    <li><a href="#bewertungen">Google Berichte</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+                <a href="#kontakt" class="header-cta-button">Termin anfragen</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text-area">
+                    <h1>Ihre KFZ-Werkstatt in Wahlscheid</h1>
+                    <a href="#leistungen" class="hero-cta-button">Unsere Leistungen</a>
+                </div>
+                <div class="hero-image-area">
+                    <img src="Max Wasser Wekrstatt.png" alt="Autotechnik Max Wasser KG">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leistungen">
+        <div class="container">
+            <h2>Unsere Leistungen</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="service-icon fas fa-check-circle"></i>
+                    <h3>HU / AU Abnahme</h3>
+                    <p>Amtliche Haupt- und Abgasuntersuchungen direkt bei uns im Haus.</p>
+                </div>
+                <div class="service-card">
+                    <i class="service-icon fas fa-oil-can"></i>
+                    <h3>Ölwechsel Service</h3>
+                    <p>Wartung und Service für alle Fahrzeugtypen und Marken.</p>
+                </div>
+                <div class="service-card">
+                    <i class="service-icon fas fa-stop"></i>
+                    <h3>Bremsenservice</h3>
+                    <p>Sicherheit an erster Stelle. Wir prüfen und reparieren Bremsanlagen.</p>
+                </div>
+                <div class="service-card">
+                    <i class="service-icon fas fa-car"></i>
+                    <h3>Inspektionen</h3>
+                    <p>Regelmäßige Wartung nach Herstellervorgaben zur Werterhaltung.</p>
+                </div>
+                <div class="service-card">
+                    <i class="service-icon fas fa-wrench"></i>
+                    <h3>Autoreparaturen</h3>
+                    <p>Fachgerechte Instandsetzung und Fehlerdiagnose für Ihr Fahrzeug.</p>
+                </div>
+                <div class="service-card">
+                    <i class="service-icon fas fa-cogs"></i>
+                    <h3>Ersatzteile</h3>
+                    <p>Schnelle Beschaffung und fachgerechter Einbau von Qualitäts-Ersatzteilen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ueber-uns">
+        <div class="container">
+            <h2>Über Uns</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Wir sind Ihr kompetenter und zuverlässiger Ansprechpartner in Lohmar rund um Fahrzeuge. Ob Neuwagen oder Gebrauchtwagen, ob Service oder Reparaturen - bei uns sind Sie an der richtigen Adresse. Wir freuen uns darauf, Ihnen weiterzuhelfen.</p>
+                </div>
+                <div class="about-image">
+                    <img src="Max Wasser KG.png" alt="Autotechnik Max Wasser KG Gebäude">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="bewertungen">
+        <div class="container">
+            <h2>Das sagen unsere Kunden</h2>
+            <div class="services-grid">
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"Ehrliche Werkstatt die gut fürs Auto ist. Von Chef über Mechaniker bis zur guten Seele am Empfang alle sehr nett und kompeten👍"</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"Super netter Chef. Spontan bereit zu helfen. Absolut empfehlenswert. Gruss cco"</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"Beste Werkstatt und Ford-Händler im Rhein Sieg Kreis!"</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=Autotechnik+Max+Wasser+KG+Lohmar" target="_blank" class="hero-cta-button"><i class="fab fa-google"></i> Alle Google Berichte</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt">
+        <div class="container">
+            <h2>Kontakt & Öffnungszeiten</h2>
+            <div class="contact-grid">
+                <div class="info-card">
+                    <h3>Hier finden Sie uns</h3>
+                    <ul class="contact-links">
+                        <li><i class="fas fa-map-marker-alt" style="color:var(--accent-cyan-blue)"></i> 
+                            <a href="https://www.google.com/maps/search/?api=1&query=Wahlscheider+Str.+22,+53797+Lohmar" target="_blank">Wahlscheider Str. 22, 53797 Lohmar</a></li>
+                        <li><i class="fas fa-phone" style="color:var(--accent-cyan-blue)"></i> 
+                            <a href="tel:022062170">02206 21 70</a></li>
+                        <li><i class="fas fa-envelope" style="color:var(--accent-cyan-blue)"></i> 
+                            <a href="mailto:irene.wasser@web.de">irene.wasser@web.de</a></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Wir sind für Sie da</h3>
+                    <table style="width:100%">
+                        <tr><td>Montag</td><td>07:30 – 18:00</td></tr>
+                        <tr><td>Dienstag</td><td>07:30 – 18:00</td></tr>
+                        <tr><td>Mittwoch</td><td>07:30 – 18:00</td></tr>
+                        <tr><td>Donnerstag</td><td>07:30 – 18:00</td></tr>
+                        <tr><td>Freitag</td><td>07:30 – 17:30</td></tr>
+                        <tr><td>Samstag</td><td class="closed-text">Geschlossen</td></tr>
+                        <tr><td>Sonntag</td><td class="closed-text">Geschlossen</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Autotechnik Max Wasser KG. Alle Rechte vorbehalten.</p>
+            <p><a href="#" style="color:#a4a9b3">Impressum</a> | <a href="#" style="color:#a4a9b3">Datenschutz</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
